@@ -14,19 +14,19 @@
 /* BMK opens in black and white. Each client is a chapter, and while a chapter is on screen the whole page
    takes that client's colours: DermaCare espresso and cream, Salamat deep green with its red mark,
    SASEM stage-green and gold, ICEM terracotta. Then it returns to black and white for contact. */
-@property --bg{syntax:'<color>';inherits:true;initial-value:#0a0a0a}
-@property --card{syntax:'<color>';inherits:true;initial-value:#151515}
-@property --ink{syntax:'<color>';inherits:true;initial-value:#f5f5f3}
-@property --mute{syntax:'<color>';inherits:true;initial-value:#a8a8a4}
-@property --line{syntax:'<color>';inherits:true;initial-value:#2a2a2a}
-@property --acc{syntax:'<color>';inherits:true;initial-value:#ffffff}
 :root{color-scheme:dark}
-body{--bg:#0a0a0a;--card:#151515;--ink:#f5f5f3;--mute:#a8a8a4;--line:#2a2a2a;--acc:#ffffff;
-  transition:--bg .9s ease,--card .9s ease,--ink .9s ease,--mute .9s ease,--line .9s ease,--acc .9s ease}
-body[data-theme=derma]{--bg:#1b110c;--card:#291b13;--ink:#f6ecdd;--mute:#bfa88d;--line:#3d2a1f;--acc:#e9d2ac}
-body[data-theme=salamat]{--bg:#0c3523;--card:#11452e;--ink:#f3f8f4;--mute:#a9c7b6;--line:#1c5a3d;--acc:#ff5a4d}
-body[data-theme=sasem]{--bg:#0b1310;--card:#13201b;--ink:#eef2ee;--mute:#a6b5ad;--line:#22332c;--acc:#d6b66e}
-body[data-theme=icem]{--bg:#26120c;--card:#351a11;--ink:#fbefe6;--mute:#cfa893;--line:#4a2619;--acc:#ff7a45}
+body{--bg:#0a0a0a;--card:#151515;--ink:#f5f5f3;--mute:#a8a8a4;--line:#2a2a2a;--acc:#ffffff}
+/* A chapter carries its own palette; the page ground behind it cross-fades between flat colour layers (opacity only, so scrolling stays smooth on phones). */
+section[data-theme=derma],body[data-theme=derma] .top{--card:#291b13;--ink:#f6ecdd;--mute:#bfa88d;--line:#3d2a1f;--acc:#e9d2ac}
+section[data-theme=salamat],body[data-theme=salamat] .top{--card:#11452e;--ink:#f3f8f4;--mute:#a9c7b6;--line:#1c5a3d;--acc:#ff5a4d}
+section[data-theme=sasem],body[data-theme=sasem] .top{--card:#13201b;--ink:#eef2ee;--mute:#a6b5ad;--line:#22332c;--acc:#d6b66e}
+section[data-theme=icem],body[data-theme=icem] .top{--card:#351a11;--ink:#fbefe6;--mute:#cfa893;--line:#4a2619;--acc:#ff7a45}
+section[data-theme]{color:var(--ink)}
+.bgs{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.top .bgs{position:absolute}
+.bgs i{position:absolute;inset:0;opacity:0;transition:opacity .8s ease;will-change:opacity}
+.bgs .derma{background:#1b110c}.bgs .salamat{background:#0c3523}.bgs .sasem{background:#0b1310}.bgs .icem{background:#26120c}
+body[data-theme=derma] .bgs .derma,body[data-theme=salamat] .bgs .salamat,body[data-theme=sasem] .bgs .sasem,body[data-theme=icem] .bgs .icem{opacity:1}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:calc(60px + env(safe-area-inset-top,0px))}
@@ -39,7 +39,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin-inline:auto}
 
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:#0a0a0a;border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
 .mark{display:flex;align-items:center;gap:12px;text-decoration:none;white-space:nowrap}
 .mark b{font:800 18px/1 Archivo,sans-serif;font-stretch:125%}
@@ -100,11 +100,11 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:26px 20px}
 .vids.two{grid-template-columns:repeat(2,minmax(0,300px))}
 .vid{margin:0}
-.vid button{position:relative;display:block;width:100%;aspect-ratio:9/16;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--card);cursor:pointer;box-shadow:0 0 0 1px var(--line),0 30px 60px -34px #000}
+.vid button{position:relative;display:block;width:100%;aspect-ratio:9/16;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--card);cursor:pointer;box-shadow:0 0 0 1px var(--line)}
 .vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .vid button::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,0) 50%)}
 .vid button:hover img{transform:scale(1.05)}
-.pi{position:absolute;z-index:1;inset:0;margin:auto;width:62px;height:62px;border-radius:50%;background:rgba(0,0,0,.5);border:2px solid var(--acc);display:grid;place-items:center;transition:transform .3s,background .3s;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.pi{position:absolute;z-index:1;inset:0;margin:auto;width:62px;height:62px;border-radius:50%;background:rgba(0,0,0,.5);border:2px solid var(--acc);display:grid;place-items:center;transition:transform .3s,background .3s}
 .vid button:hover .pi{transform:scale(1.1);background:rgba(0,0,0,.7)}
 .chip{position:absolute;z-index:1;top:10px;inset-inline-start:10px;padding:1px 9px;border-radius:5px;background:rgba(0,0,0,.6);font:500 13px/1.7 "IBM Plex Sans Arabic",sans-serif;color:#fff}
 .vid h4{margin-top:13px;font-size:17px;line-height:1.4;font-weight:700}
@@ -188,7 +188,7 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;font-si
 .fab:hover{transform:translateY(-2px)}
 .js .rv{opacity:.01;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .js .rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body{transition:none}.wordmark span,.portrait{animation:none}.js .rv{opacity:1;transform:none;transition:none}.vid img,.rail img,.ph img,.pi,.btn,.fab{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bgs i{transition:none}.wordmark span,.portrait{animation:none}.js .rv{opacity:1;transform:none;transition:none}.vid img,.rail img,.ph img,.pi,.btn,.fab{transition:none}}
 @media(max-width:900px){
 .hero-main>.wrap{grid-template-columns:minmax(0,1fr);min-height:0}
 .portrait{aspect-ratio:3/2}
@@ -218,8 +218,10 @@ body{font-size:16px}
 </style>
 </head>
 <body>
+<div class="bgs" aria-hidden="true"><i class="derma"></i><i class="salamat"></i><i class="sasem"></i><i class="icem"></i></div>
 
 <header class="top band">
+  <div class="bgs" aria-hidden="true"><i class="derma"></i><i class="salamat"></i><i class="sasem"></i><i class="icem"></i></div>
   <div class="wrap">
     <a class="mark" href="#top"><b lang="en">BMK</b><span id="nowName" hidden></span></a>
     <nav aria-label="أقسام الصفحة"><a href="#dermacare">ديرماكير</a><a href="#salamat">سلامات</a><a href="#sasem">المؤتمرات</a><a class="cta" href="#contact">تواصل</a></nav>
