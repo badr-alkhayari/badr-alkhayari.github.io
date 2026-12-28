@@ -286,7 +286,7 @@ body{font-size:16px}
       <div class="vids two rv" data-vids="doctors"></div>
       <div class="sub rv"><h3>عروض نهاية العام بالحركة</h3><span>4 فيديوهات</span></div>
       <div class="vids rv" data-vids="motion"></div>
-      <div class="sub rv"><h3>تصاميم العروض</h3><span>18 تصميمًا</span></div>
+      <div class="sub rv"><h3>تصاميم العروض</h3><span>8 تصاميم</span></div>
       <div class="rail rv" data-rail="salamat" tabindex="0" aria-label="تصاميم سلامات"></div>
     </div>
   </section>
@@ -417,7 +417,7 @@ body{font-size:16px}
   const pad = (n) => String(n).padStart(2, '0');
   const RAILS = {
     derma: Array.from({ length: 8 }, (_, i) => ({ thumb: `img/d${pad(i + 1)}.jpg`, full: `img/d${pad(i + 1)}-f.jpg`, cap: `ديرماكير · عرض نهاية السنة ${i + 1}` })),
-    salamat: SAL.map((c, i) => ({ thumb: `img/s${pad(i + 1)}.jpg`, full: `img/s${pad(i + 1)}-f.jpg`, cap: 'سلامات · ' + c }))
+    salamat: [3, 4, 5, 6, 7, 10, 1, 15].map((n) => ({ thumb: `img/s${pad(n)}.jpg`, full: `img/s${pad(n)}-f.jpg`, cap: 'سلامات · ' + SAL[n - 1] }))
   };
   const sas = (k, cap, L) => ({ thumb: `../ph/${k}-1024.jpg`, full: `../ph/${k}-2048.jpg`, cap, L });
   const SHOTS = {
