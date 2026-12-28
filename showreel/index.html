@@ -390,22 +390,21 @@ body{font-size:16px}
 <script>
 {
   document.documentElement.classList.add('js');
-  /* Clinic videos stream from Google Drive: "id" is the Drive file id, "poster" a still kept beside this page.
-     SASEM reels are files on this site: "src". To add a video, copy a line and change its values. */
+  /* Every video is a file on this site: "src" is the video, "poster" its still. To add one, copy a line and change its values. */
   const VIDS = {
     derma: [
-      { id: '1HdNUKbOlpj1Idh9cROt7K_ATyuiIhohy', poster: 'img/v-film.jpg', title: 'فيلم العيادة', note: 'جولة داخل ديرماكير' },
-      { id: '1P6h4kI--aiCz4peS5pTot_Hw9rCEZ9mE', poster: 'img/v-products.jpg', title: 'فيلم المنتجات', note: 'تصوير 4K' }
+      { src: 'vid/film.mp4', dur: '1:17', poster: 'img/v-film.jpg', title: 'فيلم العيادة', note: 'جولة داخل ديرماكير' },
+      { src: 'vid/products.mp4', dur: '0:33', poster: 'img/v-products.jpg', title: 'فيلم المنتجات', note: 'تصوير 4K' }
     ],
     doctors: [
-      { id: '1MWOqEnlR4QMu67dVSJHnD_H--1O_JFO_', poster: 'img/v-adnan.jpg', title: 'د. عدنان العلايلي', note: 'استشاري الأنف والأذن والحنجرة' },
-      { id: '1hREeXFHABSk6tb1pFrOQ2VtRjSzT2qQ7', poster: 'img/v-sally.jpg', title: 'د. سالي', note: 'مجمع ريان الشرق، حائل' }
+      { src: 'vid/adnan.mp4', dur: '0:26', poster: 'img/v-adnan.jpg', title: 'د. عدنان العلايلي', note: 'استشاري الأنف والأذن والحنجرة' },
+      { src: 'vid/sally.mp4', dur: '1:58', poster: 'img/v-sally.jpg', title: 'د. سالي', note: 'مجمع ريان الشرق، حائل' }
     ],
     motion: [
-      { id: '1_4cr7jKK-fo-Jr684S4T2e9rkteAD1h2', poster: 'img/s01.jpg', title: 'النساء والولادة', note: 'تصميم وتحريك' },
-      { id: '1cAu1FhqCOWig2jPsFE7C4NwsEERwY0E7', poster: 'img/s17.jpg', title: 'الأشعة والمختبر والعلاج الطبيعي', note: 'تصميم وتحريك' },
-      { id: '1xfUKtrspPskQhafHLhtPwcdT8aKrQjUE', poster: 'img/s03.jpg', title: 'الأسنان', note: 'تصميم وتحريك' },
-      { id: '1GRgn87lvDdhFwqRSwjjLjUHPl0azEbc0', poster: 'img/s07.jpg', title: 'الجلدية والليزر', note: 'تصميم وتحريك' }
+      { src: 'vid/m1.mp4', dur: '0:28', poster: 'img/s01.jpg', title: 'النساء والولادة', note: 'تصميم وتحريك' },
+      { src: 'vid/m2.mp4', dur: '0:45', poster: 'img/s17.jpg', title: 'الأشعة والمختبر والعلاج الطبيعي', note: 'تصميم وتحريك' },
+      { src: 'vid/m3.mp4', dur: '0:45', poster: 'img/s03.jpg', title: 'الأسنان', note: 'تصميم وتحريك' },
+      { src: 'vid/m4.mp4', dur: '1:23', poster: 'img/s07.jpg', title: 'الجلدية والليزر', note: 'تصميم وتحريك' }
     ],
     sasem: [
       { src: '../vid/reel-1.mp4', poster: '../vid/reel-1.jpg', title: 'Dr. Abdulsalam AlSulami', note: 'نصوص متحركة ولقطات من غرفة القيادة', dur: '1:12', en: 1 },
@@ -462,7 +461,7 @@ body{font-size:16px}
     } else if (pl) {
       const [g, i] = pl.dataset.play.split(':'), v = VIDS[g][+i];
       set = null; $('#ovNav').hidden = true;
-      stage.innerHTML = `<div class="player">${v.src ? `<video src="${v.src}" poster="${v.poster}" controls autoplay playsinline></video>` : `<iframe src="https://drive.google.com/file/d/${v.id}/preview" title="${esc(v.title)}" allow="autoplay; fullscreen" allowfullscreen></iframe>`}</div>`;
+      stage.innerHTML = `<div class="player"><video src="${v.src}" poster="${v.poster}" controls autoplay playsinline></video></div>`;
       $('#ovCap').textContent = v.title + ' · ' + v.note;
       openOv(pl);
     } else if (e.target === stage) closeOv();
