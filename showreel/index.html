@@ -147,8 +147,10 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .svc p{color:var(--mute);text-wrap:pretty}
 
 .contact .wrap{padding-block:72px 28px}
-.card{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-radius:8px;overflow:hidden;background:#f5f5f3;color:#111}
-.card-info{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(28px,4vw,52px)}
+.card{border-radius:8px;overflow:hidden;background:#f5f5f3;color:#111}
+.card-info{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(24px,5vw,80px);align-items:start;justify-items:start;padding:clamp(28px,4vw,52px)}
+.card-info>*{grid-column:1}
+.card-info .links{grid-column:2;grid-row:1 / span 3;margin-top:0;align-self:center}
 .card .bmk{font:800 clamp(46px,5.6vw,76px)/1 Archivo,sans-serif;font-stretch:125%;direction:ltr}
 .card h2{margin:24px 0 4px;font-size:clamp(24px,2.4vw,32px);line-height:1.35;font-weight:700}
 .card .kinds{margin-top:8px;font-size:16px;color:#333}
@@ -198,8 +200,8 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;font-si
 .index a:nth-child(n+3){border-top:1px solid var(--line)}
 .ch-top{grid-template-columns:minmax(0,1fr);align-items:start}
 .svc{grid-template-columns:repeat(2,minmax(0,1fr))}
-.card{grid-template-columns:minmax(0,1fr)}
-.card-photo{order:-1;min-height:0;aspect-ratio:3/2}
+.card-info{grid-template-columns:minmax(0,1fr)}
+.card-info .links{grid-column:1;grid-row:auto;margin-top:26px}
 }
 @media(max-width:600px){
 body{font-size:16px}
@@ -233,8 +235,8 @@ body{font-size:16px}
     <div class="band hero-main"><div class="wrap">
       <div>
         <p class="wordmark" lang="en" aria-label="BMK"><span>B</span><span>M</span><span>K</span></p>
-        <h1>بدر الخياري <bdi lang="en" dir="ltr">Badr Alkhayari</bdi></h1>
-        <p class="pitch">أصوّر <em>الأطباء والعيادات</em> بصورة تليق بثقة مرضاهم.</p>
+        <h1>بدر الخياري</h1>
+        <p class="pitch">تصوير وفيديو وتصميم <em>للعيادات والأطباء</em>.</p>
         <div class="cta-row">
           <a class="btn solid" href="#dermacare">شاهد الأعمال</a>
           <a class="btn ghost" href="https://wa.me/966553430479" target="_blank" rel="noopener">واتساب</a>
@@ -242,13 +244,12 @@ body{font-size:16px}
       </div>
       <figure class="portrait">
         <img src="../me/badr-1500.jpg" srcset="../me/badr-800.jpg 800w, ../me/badr-1500.jpg 1500w" sizes="(max-width:900px) 100vw, 40vw" width="1500" height="1000" alt="بدر الخياري يصوّر أمام منصة مؤتمر" fetchpriority="high">
-        <figcaption>فيديو · تصوير · تصميم محتوى طبي</figcaption>
       </figure>
     </div></div>
     <nav class="index band" aria-label="الأعمال">
       <div class="wrap">
-        <a href="#dermacare"><i>01</i><b>ديرماكير</b><span>فيلم العيادة · العروض</span></a>
-        <a href="#salamat"><i>02</i><b>سلامات</b><span>فيديوهات الأطباء · العروض</span></a>
+        <a href="#dermacare"><i>01</i><b>ديرماكير</b><span>فيديو · تصاميم</span></a>
+        <a href="#salamat"><i>02</i><b>سلامات</b><span>فيديو · تصاميم · موشن</span></a>
         <a href="#sasem"><i>03</i><b lang="en">SASEM 2026</b><span>مؤتمر · جدة</span></a>
         <a href="#icem"><i>04</i><b lang="en">HMG-ICEM 2025</b><span>مؤتمر · الخبر</span></a>
       </div>
@@ -263,13 +264,13 @@ body{font-size:16px}
           <span class="logo"><img src="img/logo-dermacare.png" width="555" height="260" alt="شعار ديرماكير DermaCare"></span>
         </div>
         <div>
-          <h2>عناية تُرى قبل أن تُحكى</h2>
-          <p class="ch-lead">صوّرت العيادة من الداخل ومنتجاتها بدقة 4K، ثم صمّمت عروض نهاية السنة بهويتها: ألوان دافئة، هدوء، ومساحة للصورة.</p>
+          <h2>ديرماكير</h2>
+          <p class="ch-lead">فيديوهات من داخل العيادة، وتصاميم عروض نهاية السنة.</p>
           <ul class="tags"><li>تصوير</li><li>مونتاج</li><li>تصميم العروض</li></ul>
         </div>
       </div>
-      <div class="sub rv"><h3>الفيديو</h3><span>اضغط للتشغيل</span></div>
-      <div class="vids two rv" data-vids="derma"></div>
+      <div class="sub rv"><h3>الفيديوهات</h3><span>5 فيديوهات</span></div>
+      <div class="vids rv" data-vids="derma"></div>
       <div class="sub rv"><h3>عروض نهاية السنة</h3><span>8 تصاميم</span></div>
       <div class="rail rv" data-rail="derma" tabindex="0" aria-label="تصاميم ديرماكير"></div>
     </div>
@@ -283,14 +284,14 @@ body{font-size:16px}
           <span class="logo pill"><img src="img/logo-salamat.png" width="570" height="174" alt="شعار شركة سلامات الأولى الطبية بحائل"></span>
         </div>
         <div>
-          <h2>الطبيب أولًا، ثم العرض</h2>
-          <p class="ch-lead">فيديوهات يقدّم فيها أطباء مجمع ريان الشرق أنفسهم للمراجعين، وعروض نهاية العام لأقسام المجموعة، مصمّمة ثم محرّكة للقصص.</p>
+          <h2>سلامات</h2>
+          <p class="ch-lead">فيديو تعريفي بالأطباء في مجمع ريان الشرق، وعروض نهاية العام تصميمًا وتحريكًا.</p>
           <ul class="tags"><li>تصوير</li><li>مونتاج</li><li>تصميم العروض</li><li>موشن</li></ul>
         </div>
       </div>
-      <div class="sub rv"><h3>فيديوهات الأطباء</h3><span>مجمع ريان الشرق</span></div>
+      <div class="sub rv"><h3>فيديو الأطباء</h3><span>مجمع ريان الشرق</span></div>
       <div class="vids two rv" data-vids="doctors"></div>
-      <div class="sub rv"><h3>عروض نهاية العام بالحركة</h3><span>4 فيديوهات</span></div>
+      <div class="sub rv"><h3>عروض نهاية العام · موشن</h3><span>4 فيديوهات</span></div>
       <div class="vids rv" data-vids="motion"></div>
       <div class="sub rv"><h3>تصاميم العروض</h3><span>8 تصاميم</span></div>
       <div class="rail rv" data-rail="salamat" tabindex="0" aria-label="تصاميم سلامات"></div>
@@ -305,25 +306,21 @@ body{font-size:16px}
         </div>
         <div>
           <h2 lang="en" dir="ltr" style="text-align:right">SASEM 2026</h2>
-          <p class="ch-lead">المصوّر الرسمي للمؤتمر العلمي الحادي عشر للجمعية السعودية لطب الطوارئ: الجلسات، الافتتاح والتكريم، ورش العمل، وريلز ترويجية للمتحدثين.</p>
+          <p class="ch-lead">المؤتمر العلمي الحادي عشر للجمعية السعودية لطب الطوارئ. تغطية بالصور، وريلز للمتحدثين.</p>
           <ul class="tags"><li>تغطية فوتوغرافية</li><li>ريلز المتحدثين</li></ul>
         </div>
       </div>
       <div class="figs rv">
-        <div><b>736</b><span>صورة سُلّمت للعميل</span></div>
-        <div><b>11</b><span>فيديو ترويجي عمودي بدقة 4K</span></div>
-        <div><b>3</b><span>أيام، من 12 إلى 14 سبتمبر 2026</span></div>
-        <div><b>2</b><span>ورشتا عمل تطبيقيتان</span></div>
+        <div><b>736</b><span>صورة</span></div>
+        <div><b>11</b><span>ريل بدقة 4K</span></div>
+        <div><b>3</b><span>أيام · 12 إلى 14 سبتمبر 2026</span></div>
+        <div><b>2</b><span>ورشتا عمل</span></div>
       </div>
       <div class="sub rv"><h3>ريلز المتحدثين</h3><span>5 من 11</span></div>
       <div class="vids rv" data-vids="sasem"></div>
       <div class="sub rv"><h3>من التغطية</h3><span>9 صور</span></div>
       <div class="shots rv" data-shots="sasem"></div>
-      <p class="more"><a href="../">شاهد تغطية المؤتمر كاملة: 46 صورة مختارة</a></p>
-      <div class="quote rv">
-        <blockquote lang="en" dir="ltr">Meet the amazing Dr. Badr Alkhayari! The talented photographer behind the lens, capturing the energy, smiles, and unforgettable moments that make #SASEM2026 truly special.</blockquote>
-        <p><b lang="en">SASEM Scientific Assembly</b> على LinkedIn · <a href="https://www.linkedin.com/posts/sasem-scientific-assembly-2b97ba3a2_sasem2026-emergencymedicine-photography-activity-7504677367932502016--8Sj" target="_blank" rel="noopener">المنشور الأصلي</a></p>
-      </div>
+      <p class="more"><a href="../">التغطية كاملة</a></p>
     </div>
   </section>
 
@@ -335,7 +332,7 @@ body{font-size:16px}
         </div>
         <div>
           <h2 lang="en" dir="ltr" style="text-align:right">HMG-ICEM 2025</h2>
-          <p class="ch-lead">المؤتمر الدولي الرابع لطب الطوارئ في مستشفى د. سليمان الحبيب بالخبر، أكتوبر 2025. لقطات من المنصة والقاعة: المتحدثون والحضور.</p>
+          <p class="ch-lead">المؤتمر الدولي الرابع لطب الطوارئ، مستشفى د. سليمان الحبيب بالخبر. أكتوبر 2025.</p>
           <ul class="tags"><li>تغطية فوتوغرافية</li></ul>
         </div>
       </div>
@@ -345,12 +342,12 @@ body{font-size:16px}
 
   <section class="offer band" data-theme="bmk">
     <div class="wrap">
-      <h2 class="rv">ما الذي تحصل عليه العيادة؟</h2>
+      <h2 class="rv">الخدمات</h2>
       <div class="svc rv">
-        <div><h3>فيديو تعريفي بالطبيب</h3><p>الطبيب يقدّم نفسه وتخصصه وخبرته أمام الكاميرا، بإضاءة وصوت نظيفين وشعار العيادة.</p></div>
-        <div><h3>فيلم العيادة</h3><p>لقطات من الداخل للمكان والأجهزة والمنتجات، تُظهر العيادة كما هي.</p></div>
-        <div><h3>تصاميم العروض</h3><p>تصاميم للقصص والمنشورات وشاشات العيادة، ثابتة ومتحركة، بهوية العيادة نفسها.</p></div>
-        <div><h3>المؤتمرات والفعاليات</h3><p>تغطية بالصورة والفيديو من وصول الضيوف إلى التكريم، مع ريلز للمتحدثين.</p></div>
+        <div><h3>فيديو الأطباء</h3><p>تعريف بالطبيب وتخصصه أمام الكاميرا.</p></div>
+        <div><h3>فيلم العيادة</h3><p>المكان والأجهزة والجلسات من الداخل.</p></div>
+        <div><h3>تصاميم العروض</h3><p>للقصص والمنشورات والشاشات، ثابتة ومتحركة.</p></div>
+        <div><h3>المؤتمرات</h3><p>صور وفيديو طوال أيام الفعالية.</p></div>
       </div>
     </div>
   </section>
@@ -360,8 +357,7 @@ body{font-size:16px}
       <div class="card rv">
         <div class="card-info">
           <p class="bmk" lang="en">BMK</p>
-          <h2 id="contactTitle">نصوّر عيادتكم؟</h2>
-          <p class="kinds">أطباء · عيادات · مجمعات طبية · مؤتمرات</p>
+          <h2 id="contactTitle">للتواصل</h2>
           <a class="wa" href="https://wa.me/966553430479" target="_blank" rel="noopener">تواصل عبر واتساب</a>
           <ul class="links">
             <li><span>الجوال</span><a href="tel:+966553430479" dir="ltr">+966 55 343 0479</a></li>
@@ -370,12 +366,8 @@ body{font-size:16px}
             <li><span>لينكدإن</span><a href="https://www.linkedin.com/in/badr-alkhayari" target="_blank" rel="noopener" dir="ltr">Badr Alkhayari</a></li>
           </ul>
         </div>
-        <figure class="card-photo">
-          <img src="../me/badr-1500.jpg" srcset="../me/badr-800.jpg 800w, ../me/badr-1500.jpg 1500w" sizes="(max-width: 900px) 100vw, 760px" width="1500" height="1000" alt="بدر الخياري يجثو أمام منصة مؤتمر ويلتقط صورة" loading="lazy" decoding="async">
-          <figcaption lang="en" dir="ltr"><b>BADR<br>ALKHAYARI</b><span>Photographer | Videography | Content</span></figcaption>
-        </figure>
       </div>
-      <footer>© 2026 بدر الخياري · <span lang="en">BMK</span> · الشعارات والتصاميم معروضة بهوية كل عميل كما سُلّمت له.</footer>
+      <footer>© 2026 <span lang="en">BMK</span></footer>
     </div>
   </section>
 </main>
@@ -401,24 +393,27 @@ body{font-size:16px}
   /* Every video is a file on this site: "src" is the video, "poster" its still. To add one, copy a line and change its values. */
   const VIDS = {
     derma: [
-      { src: 'vid/film.mp4', dur: '1:17', poster: 'img/v-film.jpg', title: 'فيلم العيادة', note: 'جولة داخل ديرماكير' },
-      { src: 'vid/products.mp4', dur: '0:33', poster: 'img/v-products.jpg', title: 'فيلم المنتجات', note: 'تصوير 4K' }
+      { src: 'vid/d-steps.mp4', dur: '1:16', poster: 'img/v-d-steps.jpg', title: 'الحقن خطوة بخطوة', note: 'مع د. آيات' },
+      { src: 'vid/d-aesplla.mp4', dur: '0:35', poster: 'img/v-d-aesplla.jpg', title: 'إبرة aesPlla', note: 'مع د. آيات' },
+      { src: 'vid/d-vibes.mp4', dur: '0:30', poster: 'img/v-d-vibes.jpg', title: 'أجواء جلسة الحقن' },
+      { src: 'vid/film.mp4', dur: '1:17', poster: 'img/v-film.jpg', title: 'فيلم العيادة' },
+      { src: 'vid/products.mp4', dur: '0:33', poster: 'img/v-products.jpg', title: 'المنتجات' }
     ],
     doctors: [
       { src: 'vid/sally.mp4', dur: '1:58', poster: 'img/v-sally.jpg', title: 'د. سالي', note: 'مجمع ريان الشرق، حائل' }
     ],
     motion: [
-      { src: 'vid/m1.mp4', dur: '0:28', poster: 'img/s01.jpg', title: 'النساء والولادة', note: 'تصميم وتحريك' },
-      { src: 'vid/m2.mp4', dur: '0:45', poster: 'img/s17.jpg', title: 'الأشعة والمختبر والعلاج الطبيعي', note: 'تصميم وتحريك' },
-      { src: 'vid/m3.mp4', dur: '0:45', poster: 'img/s03.jpg', title: 'الأسنان', note: 'تصميم وتحريك' },
-      { src: 'vid/m4.mp4', dur: '1:23', poster: 'img/s07.jpg', title: 'الجلدية والليزر', note: 'تصميم وتحريك' }
+      { src: 'vid/m1.mp4', dur: '0:28', poster: 'img/s01.jpg', title: 'النساء والولادة' },
+      { src: 'vid/m2.mp4', dur: '0:45', poster: 'img/s17.jpg', title: 'الأشعة والمختبر والعلاج الطبيعي' },
+      { src: 'vid/m3.mp4', dur: '0:45', poster: 'img/s03.jpg', title: 'الأسنان' },
+      { src: 'vid/m4.mp4', dur: '1:23', poster: 'img/s07.jpg', title: 'الجلدية والليزر' }
     ],
     sasem: [
-      { src: '../vid/reel-1.mp4', poster: '../vid/reel-1.jpg', title: 'Dr. Abdulsalam AlSulami', note: 'نصوص متحركة ولقطات من غرفة القيادة', dur: '1:12', en: 1 },
-      { src: '../vid/reel-2.mp4', poster: '../vid/reel-2.jpg', title: 'Dr. Abdullah Shalabi', note: 'لقطات قريبة لجهاز الموجات فوق الصوتية', dur: '1:33', en: 1 },
-      { src: '../vid/reel-3.mp4', poster: '../vid/reel-3.jpg', title: 'Dr. Ahmad Wazzan', note: 'إضاءة دافئة وخلفية نباتية', dur: '0:36', en: 1 },
-      { src: '../vid/reel-4.mp4', poster: '../vid/reel-4.jpg', title: 'Dr. Sadaqah Wazzan', note: 'شرح عملي بأدوات مجرى الهواء', dur: '0:33', en: 1 },
-      { src: '../vid/reel-5.mp4', poster: '../vid/reel-5.jpg', title: 'Dr. Tayy AlJuhani', note: 'داخل قسم الطوارئ', dur: '0:53', en: 1 }
+      { src: '../vid/reel-1.mp4', poster: '../vid/reel-1.jpg', title: 'Dr. Abdulsalam AlSulami', dur: '1:12', en: 1 },
+      { src: '../vid/reel-2.mp4', poster: '../vid/reel-2.jpg', title: 'Dr. Abdullah Shalabi', dur: '1:33', en: 1 },
+      { src: '../vid/reel-3.mp4', poster: '../vid/reel-3.jpg', title: 'Dr. Ahmad Wazzan', dur: '0:36', en: 1 },
+      { src: '../vid/reel-4.mp4', poster: '../vid/reel-4.jpg', title: 'Dr. Sadaqah Wazzan', dur: '0:33', en: 1 },
+      { src: '../vid/reel-5.mp4', poster: '../vid/reel-5.jpg', title: 'Dr. Tayy AlJuhani', dur: '0:53', en: 1 }
     ]
   };
   const SAL = ['نساء: السونار', 'نساء: الباقات والفحوصات', 'أسنان: زراعة الأسنان', 'أسنان: خصومات الأطباء', 'أسنان: الغاز الضاحك للأطفال', 'أسنان: التركيبات والتبييض', 'جلدية: ليزر السيدات', 'جلدية: ليزر اكزايمر', 'جلدية: التقشير البارد', 'جلدية: الفيلر', 'جلدية: الليزر والنضارة', 'جلدية: ليزر الرجال', 'جلدية: إبر النضارة', 'جلدية: البوتكس', 'مختبر: باقات التحاليل', 'مختبر: خصم على جميع الخدمات', 'أشعة: خصم على جميع الخدمات', 'علاج طبيعي: العلاج الطبيعي والحجامة'];
@@ -438,7 +433,7 @@ body{font-size:16px}
 
   document.querySelectorAll('[data-vids]').forEach((el) => {
     const g = el.dataset.vids;
-    el.innerHTML = VIDS[g].map((v, i) => `<figure class="vid"><button type="button" data-play="${g}:${i}" aria-label="${esc('تشغيل فيديو ' + v.title)}"><img src="${v.poster}" alt="" loading="lazy" decoding="async"><span class="pi">${PLAY}</span>${v.dur ? `<span class="chip">${v.dur}</span>` : ''}</button><figcaption><h4>${v.en ? `<bdi dir="ltr">${esc(v.title)}</bdi>` : esc(v.title)}</h4><p>${esc(v.note)}</p></figcaption></figure>`).join('');
+    el.innerHTML = VIDS[g].map((v, i) => `<figure class="vid"><button type="button" data-play="${g}:${i}" aria-label="${esc('تشغيل فيديو ' + v.title)}"><img src="${v.poster}" alt="" loading="lazy" decoding="async"><span class="pi">${PLAY}</span>${v.dur ? `<span class="chip">${v.dur}</span>` : ''}</button><figcaption><h4>${v.en ? `<bdi dir="ltr">${esc(v.title)}</bdi>` : esc(v.title)}</h4>${v.note ? `<p>${esc(v.note)}</p>` : ''}</figcaption></figure>`).join('');
   });
   document.querySelectorAll('[data-rail]').forEach((el) => {
     const g = el.dataset.rail;
@@ -469,7 +464,7 @@ body{font-size:16px}
       const [g, i] = pl.dataset.play.split(':'), v = VIDS[g][+i];
       set = null; $('#ovNav').hidden = true;
       stage.innerHTML = `<div class="player"><video src="${v.src}" poster="${v.poster}" controls autoplay playsinline></video></div>`;
-      $('#ovCap').textContent = v.title + ' · ' + v.note;
+      $('#ovCap').textContent = [v.title, v.note].filter(Boolean).join(' · ');
       openOv(pl);
     } else if (e.target === stage) closeOv();
   });
