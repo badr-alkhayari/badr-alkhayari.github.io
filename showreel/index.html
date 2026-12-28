@@ -182,9 +182,13 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;font-si
 .icon{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.4);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
 .icon:hover{background:rgba(255,255,255,.12)}
 
+.fab{position:fixed;z-index:40;inset-inline-end:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:10px 20px 10px 16px;border-radius:999px;background:#fff;color:#0a0a0a;text-decoration:none;font-weight:600;box-shadow:0 14px 34px -10px rgba(0,0,0,.7),0 0 0 1px rgba(0,0,0,.08);transition:opacity .35s,transform .35s cubic-bezier(.2,.7,.2,1)}
+.fab svg{flex:none}
+.fab.off{opacity:0;transform:translateY(16px);pointer-events:none}
+.fab:hover{transform:translateY(-2px)}
 .js .rv{opacity:.01;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .js .rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body{transition:none}.wordmark span,.portrait{animation:none}.js .rv{opacity:1;transform:none;transition:none}.vid img,.rail img,.ph img,.pi,.btn{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body{transition:none}.wordmark span,.portrait{animation:none}.js .rv{opacity:1;transform:none;transition:none}.vid img,.rail img,.ph img,.pi,.btn,.fab{transition:none}}
 @media(max-width:900px){
 .hero-main>.wrap{grid-template-columns:minmax(0,1fr);min-height:0}
 .portrait{aspect-ratio:3/2}
@@ -374,6 +378,8 @@ body{font-size:16px}
   </section>
 </main>
 
+<a class="fab off" id="fab" href="https://wa.me/966553430479" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#0a0a0a" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.2 15.2l-.3-.2-2.9.8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3 .8zm-3.2 4.1c-.2 0-.5.1-.7.3-.3.3-1 .9-1 2.3s1 2.7 1.2 2.9c.1.2 2 3.2 5 4.4 2.4.9 2.9.8 3.5.7.5-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.1-.3-.2-.6-.4l-2-.9c-.3-.1-.5-.2-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2.1-.4 0-.5l-.9-2.2c-.2-.5-.4-.5-.6-.5z"/></svg>واتساب</a>
+
 <div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-label="عارض">
   <button class="icon ov-close" id="ovClose" type="button" aria-label="إغلاق"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div class="ov-stage" id="ovStage"></div>
@@ -485,6 +491,10 @@ body{font-size:16px}
     now.hidden = !e.target.dataset.name; now.textContent = e.target.dataset.name || '';
   }), { rootMargin: '-45% 0px -45% 0px' });
   document.querySelectorAll('[data-theme]').forEach((s) => themeIO.observe(s));
+  const fab = $('#fab'); let pastHero = false, atContact = false;
+  const fabSet = () => fab.classList.toggle('off', !pastHero || atContact);
+  new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; fabSet(); }).observe($('.hero-main'));
+  new IntersectionObserver(([e]) => { atContact = e.isIntersecting; fabSet(); }, { rootMargin: '0px 0px -25% 0px' }).observe($('#contact'));
   const rvIO = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); rvIO.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   document.querySelectorAll('.rv').forEach((el) => rvIO.observe(el));
 }
