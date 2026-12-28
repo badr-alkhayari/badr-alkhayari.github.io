@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='32' y='40' font-family='Arial,Helvetica,sans-serif' font-weight='800' font-size='21' text-anchor='middle' fill='%23ffffff'%3EBMK%3C/text%3E%3C/svg%3E">
+<title>بدر الخياري · أعمال الفيديو والتصوير</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&family=Archivo:wdth,wght@125,700;125,800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+/* Black and white only: near-black ground, white ink, greys for rank. The BMK wordmark leads.
+   LAYOUT laptop: name and pitch on the right, the featured doctor reel standing upright on the left like a phone on a desk;
+   then more reels, what a clinic gets, the SASEM proof, contact. Phone: everything stacks, video second. */
+:root{color-scheme:dark;--bg:#0a0a0a;--bg2:#161616;--ink:#f5f5f3;--mute:#b0b0ac;--line:#2b2b2b;--em:#131313;--emink:#c8c8c4;--gold:#ffffff}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--ink);font:17px/1.75 "IBM Plex Sans Arabic",system-ui,sans-serif;margin:0;overflow-x:clip;direction:rtl}
+h1,h2,h3{font-family:Alexandria,"IBM Plex Sans Arabic",sans-serif;text-wrap:balance}
+a{color:inherit}
+button{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible,.track:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
+.mark{display:flex;align-items:center;gap:12px;font:700 20px/1 Alexandria,sans-serif;text-decoration:none;white-space:nowrap}
+.bmk-s{font:800 17px/1 Archivo,Alexandria,sans-serif;font-stretch:125%;color:#fff}
+.mark-name{padding-inline-start:12px;border-inline-start:1px solid var(--line)}
+.top nav{display:flex;gap:2px}
+.top nav a{text-decoration:none;color:var(--mute);font-size:15px;padding:10px;border-radius:6px;white-space:nowrap}
+.top nav a:hover{color:var(--ink);background:var(--bg2)}
+.top nav a.nav-cta{color:var(--gold)}
+
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse 55% 75% at 14% 45%,rgba(255,255,255,.09),rgba(255,255,255,0) 70%),var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(28px,5vw,80px);align-items:center;padding-block:clamp(36px,6vw,76px)}
+.wordmark{margin:0;font:800 clamp(72px,11vw,168px)/.9 Archivo,Alexandria,sans-serif;font-stretch:125%;letter-spacing:-.01em;direction:ltr;text-align:right}
+.eyebrow{margin:26px 0 6px;font:500 15px/1.4 Alexandria,sans-serif;color:var(--mute)}
+h1{font-weight:700;font-size:clamp(30px,3.8vw,52px);line-height:1.2;margin:0}
+.pitch{margin:22px 0 0;padding-top:22px;border-top:1px solid var(--line);font:600 clamp(20px,2.1vw,28px)/1.5 Alexandria,sans-serif;max-width:24ch;color:var(--mute)}
+.pitch em{font-style:normal;color:var(--ink)}
+.sub{margin:14px 0 0;color:var(--mute);max-width:46ch;font-size:18px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 26px;border-radius:999px;text-decoration:none;font-weight:600}
+.btn.wa{background:#fff;color:#0a0a0a}
+.btn.wa:hover{background:#d9d9d6}
+.btn.ghost{border:1px solid rgba(255,255,255,.3)}
+.btn.ghost:hover{background:rgba(255,255,255,.08)}
+.feat{margin:0;justify-self:center;width:min(100%,360px)}
+.screen{position:relative;aspect-ratio:9/16;border-radius:18px;background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.5),0 0 0 9px #141414,0 0 0 10px var(--line),0 40px 80px -30px #000}
+.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:18px;background:#000}
+.feat figcaption{margin-top:26px;text-align:center}
+.feat h2,.clip h3{font-size:17px;line-height:1.4;margin:0;font-weight:700}
+.feat p,.clip p{margin:4px 0 0;font-size:14px;line-height:1.55;color:var(--mute)}
+.rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.rise.d2{animation-delay:.12s}.rise.d3{animation-delay:.24s}
+@keyframes rise{from{transform:translateY(22px);opacity:.01}to{transform:none;opacity:1}}
+
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:26px}
+.sec-head h2{font-size:clamp(28px,3.4vw,44px);line-height:1.2;margin:0;font-weight:700}
+.sec-head p{margin:8px 0 0;color:var(--mute);max-width:60ch;text-wrap:balance}
+.clips .wrap{padding-block:64px 8px}
+.clip-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:28px 22px}
+.clip{margin:0}
+.clip .screen{border-radius:12px;box-shadow:0 0 0 1px var(--line)}
+.clip .screen iframe{border-radius:12px}
+.clip figcaption{margin-top:12px}
+.clips+.clips .wrap{padding-top:56px}
+.designs .wrap{padding-block:72px 8px}
+.d-row{margin-top:30px}
+.d-row h3{margin:0 0 14px;font-size:19px;font-weight:700}
+.d-row h3 span{font-weight:500;color:var(--mute);font-size:15px;margin-inline-start:8px}
+.d-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:12px;scrollbar-color:#444 transparent}
+.d-track a{flex:none;scroll-snap-align:start;display:block;height:clamp(300px,42vw,460px);min-width:170px;border-radius:8px;overflow:hidden;background:#1c1c1c;box-shadow:0 0 0 1px var(--line)}
+.d-track img{display:block;height:100%;width:auto;max-width:none}
+
+.offer .wrap{padding-block:80px 72px}
+.offer h2{font-size:clamp(30px,4.2vw,54px);line-height:1.2;margin:0 0 38px;max-width:18ch;font-weight:800}
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.svc div{border-top:1px solid #fff;padding-top:14px}
+.svc h3{font-size:19px;margin:0 0 6px;font-weight:700}
+.svc p{margin:0;color:var(--mute);text-wrap:pretty}
+
+.sasem{background:var(--em);border-block:1px solid var(--line)}
+.sasem .wrap{padding-block:72px 64px}
+.sasem .sec-head p{color:var(--emink)}
+.kicker{margin:0 0 8px;font:500 14px/1.4 Alexandria,sans-serif;color:var(--mute)}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 40px;padding-block:22px;border-block:1px solid rgba(255,255,255,.18)}
+.figs div{padding-inline:22px;border-inline-start:1px solid rgba(255,255,255,.18)}
+.figs div:first-child{border-inline-start:0;padding-inline-start:0}
+.figs b{display:block;font:700 clamp(34px,4.2vw,54px)/1.1 Alexandria,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+.figs span{display:block;font-size:15px;line-height:1.5;color:var(--emink);margin-top:6px;text-wrap:balance}
+.arrows{display:flex;gap:8px;flex:none}
+.icon{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.32);background:transparent;display:grid;place-items:center;cursor:pointer;flex:none}
+.icon:hover{background:rgba(255,255,255,.1)}
+.icon:disabled{opacity:.3;cursor:default;background:transparent}
+.sub-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 0 16px}
+.sub-head h3{margin:0;font-size:21px;font-weight:700}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.track::-webkit-scrollbar{display:none}
+.reel{flex:0 0 240px;scroll-snap-align:start;margin:0}
+.frame{position:relative;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:#0a0a0a}
+.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#0a0a0a}
+.play{position:absolute;inset:0;display:grid;place-items:center;border:0;padding:0;cursor:pointer;background:linear-gradient(to top,rgba(0,0,0,.45),rgba(0,0,0,0) 55%)}
+.play .pi{width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.6);border:2px solid var(--gold);display:grid;place-items:center;transition:transform .2s}
+.play:hover .pi{transform:scale(1.08)}
+.chip{position:absolute;top:10px;inset-inline-start:10px;padding:1px 8px;border-radius:4px;background:rgba(0,0,0,.72);font:500 13px/1.6 Alexandria,sans-serif;color:#fff;direction:ltr}
+.reel h4{font:600 16px/1.35 Alexandria,sans-serif;margin:12px 0 2px}
+.reel .nt{margin:4px 0 0;font-size:14px;line-height:1.55;color:var(--emink)}
+.shots{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;grid-auto-flow:row dense;margin-top:48px}
+.ph{position:relative;margin:0;overflow:hidden;background:#1c1c1c;border-radius:3px;grid-column:span 4;aspect-ratio:3/2}
+.ph.L{grid-column:span 8;grid-row:span 2;aspect-ratio:auto}
+.ph button{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.ph:hover img{transform:scale(1.03)}
+.ph figcaption{position:absolute;inset:auto 0 0 0;padding:40px 14px 10px;font-size:14px;line-height:1.5;color:#fff;background:linear-gradient(to top,rgba(4,8,7,.85),rgba(4,8,7,0));opacity:0;transition:opacity .3s;pointer-events:none}
+.ph:hover figcaption,.ph:focus-within figcaption{opacity:1}
+.icem .wrap{padding-block:72px 0}
+.ph a{display:block;width:100%;height:100%}
+.full{margin:26px 0 0}
+.full a{color:#fff;text-underline-offset:5px;text-decoration-color:rgba(255,255,255,.5)}
+.full a:hover{color:#fff}
+
+.quote .wrap{padding-block:88px 0;text-align:center}
+.q-label{margin:0 0 24px;font:500 14px/1.4 Alexandria,sans-serif;color:var(--mute)}
+.quote blockquote{margin:0 auto;max-width:33em;font:500 clamp(20px,2.2vw,29px)/1.5 Alexandria,sans-serif}
+.quote blockquote p{margin:0}
+.quote blockquote p::before{content:"\201C";color:var(--mute)}
+.quote blockquote p::after{content:"\201D";color:var(--mute)}
+.q-by{margin:20px 0 0;font-size:15px;color:var(--mute)}
+.q-by b{color:var(--ink);font-weight:600}
+.q-by a{color:#fff;text-underline-offset:5px}
+
+.contact .wrap{padding-block:80px 28px}
+.card{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-radius:6px;overflow:hidden;background:#f5f5f3;color:#111}
+.card-info{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(28px,4vw,52px)}
+.bmk{margin:0;font:800 clamp(46px,5.6vw,76px)/1 Archivo,Alexandria,sans-serif;font-stretch:125%;color:#141513}
+.card-info h2{margin:24px 0 4px;font-size:clamp(24px,2.4vw,32px);line-height:1.35;font-weight:700;color:#141513}
+.kinds{margin:8px 0 0;font-size:16px;color:#2c302c}
+.card .wa2{display:inline-flex;align-items:center;min-height:48px;margin-top:26px;padding:10px 24px;border-radius:999px;background:#0a0a0a;color:#fff;text-decoration:none;font-weight:600}
+.card .wa2:hover{background:#333}
+.links{list-style:none;width:100%;margin:26px 0 0;padding:0;border-top:1px solid #dcdbd2}
+.links li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid #dcdbd2}
+.links span{flex:none;font-size:15px;color:#565b55}
+.links a{font:500 16px/1.4 Alexandria,sans-serif;color:#141513;text-decoration:none;overflow-wrap:anywhere;text-align:left}
+.links a:hover{text-decoration:underline;text-underline-offset:4px}
+.card a:focus-visible{outline-color:#0a0a0a}
+.card-photo{position:relative;margin:0;min-height:100%;background:#0e0f0e}
+.card-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 50%;filter:grayscale(1)}
+.card-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,rgba(12,12,12,.74),rgba(12,12,12,.2) 58%,rgba(12,12,12,.08)),linear-gradient(to top,rgba(12,12,12,.6),rgba(12,12,12,0) 46%)}
+.card-photo figcaption{position:absolute;left:clamp(20px,3vw,40px);bottom:clamp(20px,3vw,36px);z-index:1;color:#f6f3ec;text-align:left}
+.card-photo b{display:block;font:800 clamp(28px,3.4vw,50px)/1.04 Archivo,sans-serif;font-stretch:125%}
+.card-photo span{display:block;margin-top:12px;font:500 14px/1.4 Alexandria,sans-serif;color:#e4e2da}
+footer{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;font-size:14px;color:var(--mute)}
+
+.lb{position:fixed;inset:0;z-index:60;background:#000;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.lb-stage{position:relative;min-height:0}
+.lb-fit{position:absolute;top:calc(68px + env(safe-area-inset-top,0px));bottom:10px;left:max(16px,4vw);right:max(16px,4vw)}
+.lb-fit img{display:block;width:100%;height:100%;object-fit:contain}
+.lb-close{position:absolute;z-index:2;top:calc(12px + env(safe-area-inset-top,0px));inset-inline-end:max(16px,4vw)}
+.lb-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(16px,4vw) calc(16px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.lb-bar p{margin:0;font-size:16px}
+.lb-nav{display:flex;align-items:center;gap:10px;flex:none}
+#lbCount{font:500 14px Alexandria,sans-serif;color:var(--mute);min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rise{animation:none}.ph img,.ph figcaption,.play .pi{transition:none}.ph:hover img{transform:none}}
+@media(max-width:900px){
+.hero .wrap{grid-template-columns:minmax(0,1fr)}
+.feat{width:min(100%,320px)}
+.svc{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{grid-template-columns:minmax(0,1fr)}
+.card-photo{order:-1;min-height:0;aspect-ratio:3/2}
+}
+@media(max-width:600px){
+body{font-size:16px}
+.top nav a{padding:10px 6px;font-size:14px}
+.mark-name{display:none}
+.sub{font-size:16px}
+.sec-head{flex-direction:column;align-items:flex-start;gap:12px}
+.svc{grid-template-columns:minmax(0,1fr);gap:20px}
+.figs{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}
+.figs div:nth-child(odd){border-inline-start:0;padding-inline-start:0}
+.reel{flex-basis:62vw}
+.shots{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ph,.ph.L{grid-column:span 1;grid-row:auto;aspect-ratio:3/2}
+.ph.L{grid-column:1 / -1}
+.clip-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
+.lb-bar{flex-direction:column;align-items:stretch;gap:10px}
+.lb-nav{justify-content:space-between}
+}
+@media(min-width:1100px){.reel{flex-basis:calc((100% - 64px) / 5)}}
+</style>
+</head>
+<body>
+
+<header class="top band">
+  <div class="wrap">
+    <a class="mark" href="#top"><span class="bmk-s" lang="en">BMK</span><span class="mark-name">بدر الخياري</span></a>
+    <nav aria-label="أقسام الصفحة"><a href="#clinics">العيادات</a><a href="#designs">التصاميم</a><a href="#sasem">المؤتمرات</a><a class="nav-cta" href="#contact">تواصل</a></nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero band" id="clinics">
+    <div class="wrap">
+      <div class="rise">
+        <p class="wordmark" lang="en" aria-hidden="true">BMK</p>
+        <p class="eyebrow">فيديو · تصوير · محتوى طبي</p>
+        <h1>بدر الخياري <bdi lang="en" dir="ltr" style="color:var(--mute);font-weight:500">Badr Alkhayari</bdi></h1>
+        <p class="pitch">أصوّر <em>الأطباء والعيادات</em> بصورة تليق بثقة مرضاهم.</p>
+        <p class="sub">فيديوهات تعريفية بالأطباء، تصوير العيادات والجلسات، تصاميم العروض، وتغطية المؤتمرات الطبية. التصوير والإضاءة والصوت والمونتاج من يد واحدة.</p>
+        <div class="cta">
+          <a class="btn wa" href="https://wa.me/966553430479" target="_blank" rel="noopener">تواصل عبر واتساب</a>
+          <a class="btn ghost" href="#sasem">شاهد تغطية SASEM 2026</a>
+        </div>
+      </div>
+      <figure class="feat rise d2" id="feat"></figure>
+    </div>
+  </section>
+
+  <div id="groups"></div>
+
+  <section class="designs band" id="designs">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>تصاميم العروض</h2><p>تصاميم عروض نهاية العام للنشر على القصص والمنشورات وشاشات العيادة. اسحب لرؤية البقية، واضغط على أي تصميم لفتحه بالحجم الكامل.</p></div></div>
+      <div id="designRows"></div>
+    </div>
+  </section>
+
+  <section class="offer band" aria-label="ما أقدّمه للعيادة">
+    <div class="wrap">
+      <h2>ما الذي تحصل عليه العيادة؟</h2>
+      <div class="svc">
+        <div><h3>فيديو تعريفي بالطبيب</h3><p>الطبيب يقدّم نفسه وتخصصه وخبرته أمام الكاميرا، بإضاءة وصوت نظيفين وشعار العيادة.</p></div>
+        <div><h3>محتوى توعوي</h3><p>مقاطع قصيرة يشرح فيها الطبيب حالة أو علاجًا، جاهزة للنشر العمودي على المنصات.</p></div>
+        <div><h3>تصوير الجلسات والمنتجات</h3><p>لقطات من داخل العيادة للجلسات والأجهزة والمنتجات، تُظهر المكان كما هو.</p></div>
+        <div><h3>تصاميم العروض</h3><p>تصاميم العروض للقصص والمنشورات، ثابتة ومتحركة، بهوية العيادة نفسها.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sasem band" id="sasem">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">مؤتمر طبي · ريتز كارلتون جدة</p>
+          <h2>SASEM 2026</h2>
+          <p>المصوّر الرسمي للمؤتمر العلمي الحادي عشر للجمعية السعودية لطب الطوارئ: الجلسات، الافتتاح والتكريم، ورش العمل، وريلز ترويجية للمتحدثين.</p>
+        </div>
+      </div>
+      <div class="figs">
+        <div><b>736</b><span>صورة سُلّمت للعميل</span></div>
+        <div><b>11</b><span>فيديو ترويجي عمودي بدقة 4K</span></div>
+        <div><b>3</b><span>أيام، من 12 إلى 14 سبتمبر 2026</span></div>
+        <div><b>2</b><span>ورشتا عمل تطبيقيتان</span></div>
+      </div>
+      <div class="sub-head">
+        <h3>ريلز المتحدثين</h3>
+        <div class="arrows">
+          <button class="icon" id="rPrev" type="button" aria-label="الفيديو السابق"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          <button class="icon" id="rNext" type="button" aria-label="الفيديو التالي"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="track" id="track" tabindex="0" aria-label="قائمة الفيديوهات"></div>
+      <div class="shots" id="shots"></div>
+      <p class="full"><a href="../">شاهد تغطية المؤتمر كاملة: 46 صورة مختارة</a></p>
+    </div>
+  </section>
+
+  <section class="icem band" id="icem">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">مؤتمر طبي · الخبر</p>
+          <h2 lang="en" dir="ltr" style="text-align:right">HMG-ICEM 2025</h2>
+          <p>المؤتمر الدولي الرابع لطب الطوارئ في مستشفى د. سليمان الحبيب بالخبر، أكتوبر 2025. لقطات من المنصة: المتحدثون وجلسات النقاش.</p>
+        </div>
+      </div>
+      <div class="shots" id="icemShots" style="margin-top:0"></div>
+    </div>
+  </section>
+
+  <section class="quote band" aria-labelledby="quoteTitle">
+    <div class="wrap">
+      <p class="q-label" id="quoteTitle">كلمة شكر من حساب المؤتمر على LinkedIn</p>
+      <blockquote lang="en" dir="ltr"><p>Meet the amazing Dr. Badr Alkhayari! The talented photographer behind the lens, capturing the energy, smiles, and unforgettable moments that make #SASEM2026 truly special.</p></blockquote>
+      <p class="q-by"><b lang="en">SASEM Scientific Assembly</b> · <a href="https://www.linkedin.com/posts/sasem-scientific-assembly-2b97ba3a2_sasem2026-emergencymedicine-photography-activity-7504677367932502016--8Sj" target="_blank" rel="noopener">المنشور الأصلي</a></p>
+    </div>
+  </section>
+
+  <section class="contact band" id="contact" aria-labelledby="contactTitle">
+    <div class="wrap">
+      <div class="card">
+        <div class="card-info">
+          <p class="bmk" lang="en" dir="ltr">BMK</p>
+          <h2 id="contactTitle">نصوّر عيادتكم؟</h2>
+          <p class="kinds">أطباء · عيادات · مجمعات طبية · مؤتمرات</p>
+          <a class="wa2" href="https://wa.me/966553430479" target="_blank" rel="noopener">تواصل عبر واتساب</a>
+          <ul class="links">
+            <li><span>الجوال</span><a href="tel:+966553430479" dir="ltr">+966 55 343 0479</a></li>
+            <li><span>البريد</span><a href="mailto:badralkhayari@gmail.com" dir="ltr">badralkhayari@gmail.com</a></li>
+            <li><span>انستقرام</span><a href="https://www.instagram.com/lensofbmk/" target="_blank" rel="noopener" dir="ltr">@lensofbmk</a></li>
+            <li><span>لينكدإن</span><a href="https://www.linkedin.com/in/badr-alkhayari" target="_blank" rel="noopener" dir="ltr">Badr Alkhayari</a></li>
+          </ul>
+        </div>
+        <figure class="card-photo">
+          <img src="../me/badr-1500.jpg" srcset="../me/badr-800.jpg 800w, ../me/badr-1500.jpg 1500w" sizes="(max-width: 900px) 100vw, 760px" width="1500" height="1000" alt="بدر الخياري يجثو أمام منصة مؤتمر ويلتقط صورة" loading="lazy" decoding="async">
+          <figcaption lang="en" dir="ltr"><b>BADR<br>ALKHAYARI</b><span>Photographer | Videography | Content</span></figcaption>
+        </figure>
+      </div>
+      <footer>© 2026 بدر الخياري · <span lang="en">BMK</span></footer>
+    </div>
+  </section>
+</main>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="عارض الصور">
+  <button class="icon lb-close" id="lbClose" type="button" aria-label="إغلاق"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="lb-stage"><div class="lb-fit"><img id="lbImg" alt=""></div></div>
+  <div class="lb-bar">
+    <p id="lbCap"></p>
+    <div class="lb-nav">
+      <button class="icon" id="lbPrev" type="button" aria-label="الصورة السابقة"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      <span id="lbCount"></span>
+      <button class="icon" id="lbNext" type="button" aria-label="الصورة التالية"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+  /* Clinic videos play from the Google Drive "Showreel" folder. To add one: copy a line, paste the file's Drive id. The first is the featured video. */
+  const CLINIC = [
+    { id: '1MWOqEnlR4QMu67dVSJHnD_H--1O_JFO_', title: 'د. عدنان محمد العليلي', line: 'استشاري الأنف والأذن والحنجرة', note: 'فيديو تعريفي بالطبيب · مجمع ريان الشرق، حائل' }
+  ];
+  const GROUPS = [
+    { title: 'ديرماكير', desc: 'تصوير داخل عيادة ديرماكير في حائل: فيلم العيادة، المنتجات، وجلسة الليزر.', vids: [
+      { id: '1HdNUKbOlpj1Idh9cROt7K_ATyuiIhohy', title: 'فيلم العيادة', note: 'ديرماكير · حائل' },
+      { id: '1P6h4kI--aiCz4peS5pTot_Hw9rCEZ9mE', title: 'المنتجات', note: 'ديرماكير · 4K' },
+      { id: '122YEPE4RQHyaUmtAtTcOjQP5i1A9kjWC', title: 'جلسة الليزر 1', note: 'ديرماكير · 4K' },
+      { id: '1tzDuzcpxXdu75rSJCpzwebcx8r15ZuJe', title: 'جلسة الليزر 2', note: 'ديرماكير · 4K' },
+      { id: '1z-300CDTSN5-qOFMo7uN1atRnGRMA0tm', title: 'مقطع قصير', note: 'ديرماكير · 4K' }
+    ] },
+    { title: 'عروض نهاية العام بالحركة', desc: 'عروض سلامات لنهاية العام، مصمّمة ومحرّكة كفيديوهات للقصص.', vids: [
+      { id: '1_4cr7jKK-fo-Jr684S4T2e9rkteAD1h2', title: 'النساء والولادة', note: 'سلامات · تصميم وتحريك' },
+      { id: '1cAu1FhqCOWig2jPsFE7C4NwsEERwY0E7', title: 'الأشعة والمختبر والعلاج الطبيعي', note: 'سلامات · تصميم وتحريك' },
+      { id: '1xfUKtrspPskQhafHLhtPwcdT8aKrQjUE', title: 'الأسنان', note: 'سلامات · تصميم وتحريك' },
+      { id: '1GRgn87lvDdhFwqRSwjjLjUHPl0azEbc0', title: 'الجلدية والليزر', note: 'سلامات · تصميم وتحريك' }
+    ] }
+  ];
+  const DESIGNS = [
+    { title: 'سلامات', items: [
+      ['1hP0tz4gYWl8OPM0WNl24efcxKVXPtHmq', 'نساء: السونار'], ['1hpj05yG0vb0rjKohE1iuSqFRweJyUaJ5', 'نساء: الباقات والفحوصات'],
+      ['1up5VFR_ak8Gde5544z1mWT7M8qb2oOWK', 'أسنان: زراعة الأسنان'], ['1vL7273N_M9LQT-4kEnbV8fLDn4eS0fT7', 'أسنان: خصومات الأطباء'], ['1fAcc6C4ozCkewKHI_HZXN-RLVWbBS1yt', 'أسنان: الغاز الضاحك للأطفال'], ['15m7fyBazZl_17n6OsOF7pT9OFSj2CODQ', 'أسنان: التركيبات والتبييض'],
+      ['1eWz0fdYQKJNj8GwwvESyAUvPhbF_OkA-', 'جلدية: ليزر السيدات'], ['1lrpd5lI07Y0W1hLRo6SIa6P5_FIYUdJO', 'جلدية: ليزر اكزايمر'], ['1eXEutTazrvfBu82GPfVtTsb3oyJBAIdy', 'جلدية: التقشير البارد'], ['1zDL-ZOggg6BSTvexyayQzv8I_tHl5mjm', 'جلدية: الفيلر'], ['1-bRBnTCxOv1nIUpQ-W5Jz83eQW--vt4Q', 'جلدية: الليزر والنضارة'], ['1CR6pr4HW8-Wh56eY59f0pa4qAJGGW9wN', 'جلدية: ليزر الرجال'], ['1ebWi0JpWLk0pv-BhyVkkbS8pLXT_zLRE', 'جلدية: إبر النضارة'], ['1rjGV39C8WnPG_wev2pFkKWuoCpcYMUz0', 'جلدية: البوتكس'],
+      ['1UICwbYkEQbXFvCqb1XVIEODqNCjWmOAd', 'مختبر: باقات التحاليل'], ['1envEROtmbdjAguf1kESw19P52yS6xPmc', 'مختبر: خصم على جميع الخدمات'], ['1pfn0vGWD_Arf9DNZoAjFtOBicTi_XGZk', 'أشعة: خصم على جميع الخدمات'], ['1C6hDcxj96gbNhEJOTeqZSV2P_3QtcFZ4', 'علاج طبيعي: العلاج الطبيعي والحجامة']
+    ] },
+    { title: 'ديرماكير', items: [
+      ['1Tcze3OMQMClkF4rhAW8sL1-2JuR5f6zN', 'عرض ديرماكير نهاية السنة 1'], ['1rHRGTO1mCIZJWxExm6mnQm8NbIWzILpg', 'عرض ديرماكير نهاية السنة 2'], ['1o76FungXoEbjJj_9SAptaoTIskAkR1AE', 'عرض ديرماكير نهاية السنة 3'], ['1gzxk1pDsRBFkiBlYz4M9ChdI8_qo_Hb1', 'عرض ديرماكير نهاية السنة 4'], ['1rqRLk4dLT0qzbxh4LBf1oAdQSydgU1RY', 'عرض ديرماكير نهاية السنة 5'], ['1jgfjHamLGINs5MnodysaSIaBCj9_uGAt', 'عرض ديرماكير نهاية السنة 6'], ['1eb5XOaGSRn_fi7rsrdQiZHW4BXoPkBPJ', 'عرض ديرماكير نهاية السنة 7'], ['1wWHbQIMArcPjEtKbkuJ4YNjj88T_QBIP', 'عرض ديرماكير نهاية السنة 8']
+    ] }
+  ];
+  const REELS = [
+    { src: '../vid/reel-1', name: 'Dr. Abdulsalam AlSulami', note: 'نصوص متحركة ولقطات من غرفة القيادة', dur: '1:12' },
+    { src: '../vid/reel-2', name: 'Dr. Abdullah Shalabi', note: 'لقطات قريبة لجهاز الموجات فوق الصوتية', dur: '1:33' },
+    { src: '../vid/reel-3', name: 'Dr. Ahmad Wazzan', note: 'إضاءة دافئة وخلفية نباتية', dur: '0:36' },
+    { src: '../vid/reel-4', name: 'Dr. Sadaqah Wazzan', note: 'شرح عملي بأدوات مجرى الهواء', dur: '0:33' },
+    { src: '../vid/reel-5', name: 'Dr. Tayy AlJuhani', note: 'داخل قسم الطوارئ', dur: '0:53' }
+  ];
+  const SHOTS = [
+    ['hero', 'وصول كبار الضيوف إلى القاعة الرئيسية', 'L'],
+    ['stage-1', 'كلمة أمام لوحة الخط العربي'],
+    ['opening-4', 'القاعة الرئيسية ممتلئة بالحضور'],
+    ['workshops-3', 'Care Under Fire: محاكاة إصابة ميدانية'],
+    ['faces-2', 'بورتريه في بهو الفندق'],
+    ['honors-3', 'صورة جماعية خلف مجسم SASEM'],
+    ['stage-6', 'جلسة نقاش أمام هوية المؤتمر', 'L'],
+    ['hall-1', 'ابتسامة بين الحضور'],
+    ['workshops-4', 'تدريب عملي على حالة أطفال']
+  ];
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const drive = (v, lazy) => `<div class="screen"><iframe src="https://drive.google.com/file/d/${v.id}/preview" title="${esc(v.title)}" allow="autoplay; fullscreen" allowfullscreen${lazy ? ' loading="lazy"' : ''}></iframe></div>`;
+
+  if (CLINIC.length) {
+    const f = CLINIC[0];
+    $('#feat').innerHTML = `${drive(f)}<figcaption><h2>${esc(f.title)}</h2><p>${esc(f.line)}</p><p>${esc(f.note)}</p></figcaption>`;
+  } else $('#feat').hidden = true;
+  const clip = (v) => `<figure class="clip">${drive(v, true)}<figcaption><h3>${esc(v.title)}</h3>${v.line ? `<p>${esc(v.line)}</p>` : ''}${v.note ? `<p>${esc(v.note)}</p>` : ''}</figcaption></figure>`;
+  const groups = [...GROUPS];
+  if (CLINIC.length > 1) groups.unshift({ title: 'فيديوهات الأطباء', desc: 'الطبيب يقدّم نفسه وتخصصه أمام الكاميرا.', vids: CLINIC.slice(1) });
+  $('#groups').innerHTML = groups.map((g) => `<section class="clips band"><div class="wrap"><div class="sec-head"><div><h2>${esc(g.title)}</h2><p>${esc(g.desc)}</p></div></div><div class="clip-grid">${g.vids.map(clip).join('')}</div></div></section>`).join('');
+  $('#designRows').innerHTML = DESIGNS.map((d) => `<div class="d-row"><h3>${esc(d.title)}<span>${d.items.length} تصميم</span></h3><div class="d-track" tabindex="0" aria-label="${esc(d.title)}">${d.items.map(([id, cap]) => `<a href="https://drive.google.com/file/d/${id}/view" target="_blank" rel="noopener"><img src="https://drive.google.com/thumbnail?id=${id}&sz=w1000" alt="${esc(cap)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>`).join('')}</div></div>`).join('');
+
+  $('#shots').innerHTML = SHOTS.map(([k, cap, t], i) => `<figure class="ph ${t || ''}"><button type="button" data-i="${i}" aria-label="${esc('عرض الصورة: ' + cap)}"><img src="../ph/${k}-1024.jpg" srcset="../ph/${k}-1024.jpg 1024w, ../ph/${k}-2048.jpg 2048w" sizes="${t ? '(max-width:600px) 100vw, 66vw' : '(max-width:600px) 50vw, 33vw'}" alt="${esc(cap)}" loading="lazy" decoding="async"></button><figcaption>${esc(cap)}</figcaption></figure>`).join('');
+
+  const ICEM = [
+    ['1RjUuw2oUh7_ueZOB5XkfG3D4ABpTD4yk', 'جلسة نقاش على المنصة', 'L'],
+    ['1MJt-SUzCgqc0iJqOkwAp3R7-aJrHWFYb', 'متحدثة أمام هوية المؤتمر'],
+    ['1K8YTYtFdOKsSdn-Fa6oMXonNj31oboTX', 'متحدث على المنصة'],
+    ['11VfV3y08s3UnhgWJlhCy3Y0D9ktYVydA', 'كلمة من المنصة أمام الحضور'],
+    ['12_dlzHknB84dchaeSsIw2Kcc8kF_mbhP', 'صورة جماعية أمام شعار المؤتمر'],
+    ['1BWu2EQsVq9eyzxCshdK08GymY0fD_0WQ', 'محاضرة على المنصة']
+  ];
+  $('#icemShots').innerHTML = ICEM.map(([id, cap, t]) => `<figure class="ph ${t || ''}"><a href="https://drive.google.com/file/d/${id}/view" target="_blank" rel="noopener"><img src="https://drive.google.com/thumbnail?id=${id}&sz=w1600" alt="${esc(cap)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a><figcaption>${esc(cap)}</figcaption></figure>`).join('');
+
+  const lb = $('#lb'), lbImg = $('#lbImg');
+  let cur = 0, opener = null;
+  const show = (i) => {
+    cur = (i + SHOTS.length) % SHOTS.length;
+    lbImg.src = `../ph/${SHOTS[cur][0]}-2048.jpg`;
+    lbImg.alt = SHOTS[cur][1];
+    $('#lbCap').textContent = SHOTS[cur][1];
+    $('#lbCount').textContent = `${cur + 1} من ${SHOTS.length}`;
+  };
+  const close = () => { if (lb.hidden) return; lb.hidden = true; document.documentElement.style.overflow = ''; lbImg.removeAttribute('src'); if (opener) opener.focus({ preventScroll: true }); };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-i]');
+    if (!b) return;
+    opener = b; show(+b.dataset.i); lb.hidden = false; document.documentElement.style.overflow = 'hidden'; $('#lbClose').focus();
+  });
+  $('#lbNext').addEventListener('click', () => show(cur + 1));
+  $('#lbPrev').addEventListener('click', () => show(cur - 1));
+  $('#lbClose').addEventListener('click', close);
+  document.addEventListener('keydown', (e) => {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft') show(cur + 1);
+    else if (e.key === 'ArrowRight') show(cur - 1);
+  });
+
+  const playIcon = '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z" fill="#fff"/></svg>';
+  const track = $('#track');
+  track.innerHTML = REELS.map((r) => `<figure class="reel"><div class="frame"><video preload="none" playsinline poster="${r.src}.jpg" src="${r.src}.mp4"></video><button class="play" type="button" aria-label="${esc('تشغيل فيديو ' + r.name + '، المدة ' + r.dur)}"><span class="pi">${playIcon}</span><span class="chip">${r.dur}</span></button></div><figcaption><h4><bdi dir="ltr">${esc(r.name)}</bdi></h4><p class="nt">${esc(r.note)}</p></figcaption></figure>`).join('');
+  const vids = [...track.querySelectorAll('video')];
+  track.querySelectorAll('.play').forEach((b, i) => b.addEventListener('click', () => {
+    const v = vids[i];
+    b.hidden = true; v.controls = true;
+    v.play().catch(() => { b.hidden = false; v.controls = false; });
+  }));
+  vids.forEach((v) => v.addEventListener('play', () => vids.forEach((o) => { if (o !== v) o.pause(); })));
+  const cards = () => [...track.children];
+  const curCard = () => {
+    const tr = track.getBoundingClientRect();
+    let best = 0, bd = Infinity;
+    cards().forEach((c, i) => { const d = Math.abs(tr.right - c.getBoundingClientRect().right); if (d < bd) { bd = d; best = i; } });
+    return best;
+  };
+  const go = (step) => {
+    const cs = cards();
+    cs[Math.max(0, Math.min(cs.length - 1, curCard() + step))].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', inline: 'start', block: 'nearest' });
+  };
+  $('#rNext').addEventListener('click', () => go(1));
+  $('#rPrev').addEventListener('click', () => go(-1));
+  track.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); go(-1); }
+  });
+  const upd = () => {
+    const max = track.scrollWidth - track.clientWidth, s = Math.abs(track.scrollLeft);
+    $('.arrows').hidden = max < 4;
+    $('#rPrev').disabled = s < 4;
+    $('#rNext').disabled = s > max - 4;
+  };
+  track.addEventListener('scroll', upd, { passive: true });
+  new ResizeObserver(upd).observe(track);
+  upd();
+}
+</script>
+</body>
+</html>
