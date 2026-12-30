@@ -85,8 +85,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .ch-no::after{content:"";flex:1;height:1px;background:var(--line)}
 .logo{display:block;margin-top:30px}
 .logo img{display:block;height:clamp(84px,9vw,128px);width:auto;max-width:100%}
-.logo.pill{display:inline-block;background:#fff;border-radius:16px;padding:14px 22px}
-.logo.pill img{height:clamp(54px,6vw,78px)}
+.logo.wide img{height:clamp(64px,7.4vw,104px)}
 .ch-top h2{font-size:clamp(34px,5vw,68px);line-height:1.12;font-weight:700}
 .derma .ch-top h2{color:var(--acc)}
 .ch-lead{margin-top:16px;font-size:clamp(17px,1.5vw,20px);color:var(--mute);max-width:52ch;text-wrap:pretty}
@@ -281,7 +280,7 @@ body{font-size:16px}
       <div class="ch-top rv">
         <div>
           <p class="ch-no"><b>02</b> مجموعة طبية · حائل</p>
-          <span class="logo pill"><img src="img/logo-salamat.png" width="570" height="174" alt="شعار شركة سلامات الأولى الطبية بحائل"></span>
+          <span class="logo wide"><img src="img/logo-salamat.png" width="1400" height="386" alt="شعار شركة سلامات الأولى الطبية بحائل"></span>
         </div>
         <div>
           <h2>سلامات</h2>
@@ -293,6 +292,8 @@ body{font-size:16px}
       <div class="vids two rv" data-vids="doctors"></div>
       <div class="sub rv"><h3>عروض نهاية العام · موشن</h3><span>4 فيديوهات</span></div>
       <div class="vids rv" data-vids="motion"></div>
+      <div class="sub rv"><h3>تصاميم الأطباء</h3><span>تصميمان</span></div>
+      <div class="rail rv" data-rail="docs" tabindex="0" aria-label="تصاميم أطباء سلامات"></div>
       <div class="sub rv"><h3>تصاميم العروض</h3><span>8 تصاميم</span></div>
       <div class="rail rv" data-rail="salamat" tabindex="0" aria-label="تصاميم سلامات"></div>
     </div>
@@ -393,7 +394,7 @@ body{font-size:16px}
   /* Every video is a file on this site: "src" is the video, "poster" its still. To add one, copy a line and change its values. */
   const VIDS = {
     derma: [
-      { src: 'vid/d-steps.mp4', dur: '1:16', poster: 'img/v-d-steps.jpg', title: 'الحقن خطوة بخطوة', note: 'مع د. آيات' },
+      { src: 'vid/d-steps.mp4', dur: '1:19', poster: 'img/v-d-steps.jpg', title: 'الحقن خطوة بخطوة', note: 'مع د. آيات' },
       { src: 'vid/d-aesplla.mp4', dur: '0:35', poster: 'img/v-d-aesplla.jpg', title: 'إبرة aesPlla', note: 'مع د. آيات' },
       { src: 'vid/d-vibes.mp4', dur: '0:30', poster: 'img/v-d-vibes.jpg', title: 'أجواء جلسة الحقن' },
       { src: 'vid/film.mp4', dur: '1:17', poster: 'img/v-film.jpg', title: 'فيلم العيادة' },
@@ -420,6 +421,7 @@ body{font-size:16px}
   const pad = (n) => String(n).padStart(2, '0');
   const RAILS = {
     derma: Array.from({ length: 8 }, (_, i) => ({ thumb: `img/d${pad(i + 1)}.jpg`, full: `img/d${pad(i + 1)}-f.jpg`, cap: `ديرماكير · عرض نهاية السنة ${i + 1}` })),
+    docs: [{ thumb: 'img/dr1.jpg', full: 'img/dr1-f.jpg', cap: 'مجمع ريان الشرق · د. ليلى عبدالرحمن' }, { thumb: 'img/dr2.jpg', full: 'img/dr2-f.jpg', cap: 'مجمع سلامات الطبي · د. شيماء أبوجبل' }],
     salamat: [3, 4, 5, 6, 7, 10, 1, 15].map((n) => ({ thumb: `img/s${pad(n)}.jpg`, full: `img/s${pad(n)}-f.jpg`, cap: 'سلامات · ' + SAL[n - 1] }))
   };
   const sas = (k, cap, L) => ({ thumb: `../ph/${k}-1024.jpg`, full: `../ph/${k}-2048.jpg`, cap, L });
@@ -443,7 +445,7 @@ body{font-size:16px}
     const g = el.dataset.shots;
     el.innerHTML = SHOTS[g].map((p, i) => `<figure class="ph ${p.L ? 'L' : p.M ? 'M' : ''}"><button type="button" data-img="shots-${g}:${i}" aria-label="${esc('عرض الصورة: ' + p.cap)}"><img src="${p.thumb}" alt="${esc(p.cap)}" loading="lazy" decoding="async"></button><figcaption>${esc(p.cap)}</figcaption></figure>`).join('');
   });
-  const SETS = { 'rail-derma': RAILS.derma, 'rail-salamat': RAILS.salamat, 'shots-sasem': SHOTS.sasem, 'shots-icem': SHOTS.icem };
+  const SETS = { 'rail-docs': RAILS.docs, 'rail-derma': RAILS.derma, 'rail-salamat': RAILS.salamat, 'shots-sasem': SHOTS.sasem, 'shots-icem': SHOTS.icem };
 
   const ov = $('#ov'), stage = $('#ovStage');
   let set = null, cur = 0, opener = null;
